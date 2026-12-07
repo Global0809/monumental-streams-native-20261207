@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#080a0d">
+  <meta name="description" content="Model cash runway and sales targets, and see which MO JOBS invoices need attention.">
+  <title>Business Radar · MO JOBS | AICANFEEL</title>
+  <link rel="stylesheet" href="./workspace.css">
+  <link rel="stylesheet" href="./business-radar.css">
+  <script type="module" src="./business-radar.mjs"></script>
+</head>
+<body class="business-radar">
+  <a class="skip" href="#runway">Skip to cash runway</a>
+  <header class="masthead">
+    <div class="inner masthead-inner radar-masthead">
+      <a class="work-wordmark" href="./" aria-label="MO JOBS rail journey"><i class="rail-mark" aria-hidden="true"></i><span>MO <strong>JOBS</strong><small>Monumental Streams</small></span></a>
+      <nav aria-label="MO JOBS navigation">
+        <a href="./signal-room.html">Signal Room <span aria-hidden="true">↗</span></a>
+        <a href="./revenue.html">Revenue Control <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="radar-opening" aria-labelledby="radar-title">
+      <div class="radar-scope" aria-hidden="true">
+        <div class="radar-coordinates"></div>
+        <div class="radar-target"><i></i><i></i><i></i><i></i></div>
+        <div class="radar-echoes"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="inner radar-intro">
+        <div class="radar-title">
+          <p class="station-kicker"><span></span>MO JOBS · Finance</p>
+          <h1 id="radar-title">Business<br>Radar<span>.</span></h1>
+          <p>See what happens when payments slow down, find the sales volume that covers costs, and prioritise the invoices still due.</p>
+        </div>
+        <nav class="radar-directory" aria-label="Business Radar tools">
+          <a href="#runway">Cash runway <span aria-hidden="true">↓</span></a>
+          <a href="#break-even">Break-even <span aria-hidden="true">↓</span></a>
+          <a href="#collections">Collections <span aria-hidden="true">↓</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <div class="inner radar-main">
+      <noscript><p>Enable JavaScript to use the calculators, or open <a href="./revenue.html">Revenue Control</a>.</p></noscript>
+      <section class="radar-section" id="runway" aria-labelledby="runway-title">
+        <div class="radar-section-head">
+          <h2 id="runway-title" tabindex="-1">Cash runway</h2>
+          <p>Adjust the illustrative inputs to plot your cash position. The delayed scenario assumes each recurring payment arrives one month later.</p>
+        </div>
+        <div class="radar-runway">
+          <form class="radar-form" id="runway-form">
+            <label><span>Opening cash (£)</span><input name="opening" inputmode="decimal" type="number" min="0" max="999999999.99" step="0.01" required value="14000"></label>
+            <label><span>Expected monthly collections (£)</span><input name="receipts" inputmode="decimal" type="number" min="0" max="999999999.99" step="0.01" required value="7800"></label>
+            <label><span>Monthly cash expenses (£)</span><input name="expenses" inputmode="decimal" type="number" min="0" max="999999999.99" step="0.01" required value="9600"></label>
+            <label><span>Projection length</span><select name="months"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="12">12 months</option></select></label>
+            <button class="radar-button" type="reset">Reset example</button>
+            <p class="radar-validation" id="runway-error" role="status" hidden>Enter each amount in GBP from £0 to £999,999,999.99, with at most two decimal places.</p>
+          </form>
+          <div class="radar-projection">
+            <div class="radar-runway-kpis">
+              <div><span>Closing cash · on time</span><output id="cash-closing">—</output></div>
+              <div><span>Closing cash · delayed</span><output id="cash-delayed">—</output></div>
+            </div>
+            <p id="cash-alert" class="radar-cash-alert"></p>
+            <figure class="radar-chart">
+              <figcaption class="radar-chart-key"><span>On-time collections</span><span>One-month delay</span></figcaption>
+              <canvas id="cash-chart" aria-hidden="true"></canvas>
+              <label class="radar-month"><span>Inspect month</span><input id="cash-month" type="range" min="0" max="6" value="6" aria-describedby="cash-month-value"><output id="cash-month-value">—</output></label>
+            </figure>
+            <details class="radar-table-details">
+              <summary>Show exact balances by month</summary>
+              <table class="radar-table">
+                <thead><tr><th scope="col">Month</th><th scope="col">On-time collections</th><th scope="col">One-month delay</th></tr></thead>
+                <tbody id="cash-balances"></tbody>
+              </table>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="radar-section" id="break-even" aria-labelledby="break-title">
+        <div class="radar-section-head">
+          <h2 id="break-title">Break-even volume</h2>
+          <p>Calculate how many sales of one service cover its monthly costs. Test the monthly result at your planned volume.</p>
+        </div>
+        <div class="radar-break">
+          <form class="radar-form" id="break-form">
+            <label><span>Fixed monthly costs (£)</span><input name="fixed" inputmode="decimal" type="number" min="0" max="999999999.99" step="0.01" required value="3200"></label>
+            <label><span>Sale price per unit (£)</span><input name="price" inputmode="decimal" type="number" min="0" max="999999999.99" step="0.01" required value="149"></label>
+            <label><span>Variable cost per unit (£)</span><input name="variable" inputmode="decimal" type="number" min="0" max="999999999.99" step="0.01" required value="35"></label>
+            <label><span>Planned sales per month</span><input name="units" inputmode="numeric" type="number" min="0" max="50000" step="1" required value="35"></label>
+            <button class="radar-button" type="reset">Reset example</button>
+            <p class="radar-validation" id="break-error" role="status" hidden>Enter valid GBP amounts and a whole sales volume from 0 to 50,000.</p>
+          </form>
+          <div class="radar-target-panel">
+            <p class="radar-lettermark">Sales needed each month</p>
+            <output id="break-target">—</output>
+            <p id="break-explanation"></p>
+            <div class="radar-sales-scale" id="break-scale" aria-hidden="true"><i></i><b></b></div>
+            <dl>
+              <div><dt>Contribution per sale</dt><dd id="break-contribution">—</dd></div>
+              <div><dt>Monthly result at planned volume</dt><dd id="break-result">—</dd></div>
+            </dl>
+            <a class="radar-button radar-button-accent" id="transfer-model" href="#runway">Use plan in cash runway <span aria-hidden="true">↑</span></a>
+            <p class="radar-transfer-note" id="transfer-note">Copies monthly sales and costs into the runway. Opening cash stays the same.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="radar-section" id="collections" aria-labelledby="collections-title">
+        <div class="radar-section-head">
+          <h2 id="collections-title">Collections worklist</h2>
+          <p>See what is open and what is due using the invoices in Revenue Control. Open the invoice there to make changes.</p>
+        </div>
+        <div class="radar-worklist">
+          <div class="radar-worklist-top">
+            <div class="radar-toggle" role="group" aria-label="Collections workspace">
+              <button class="radar-button" data-ledger-mode="saved" type="button" aria-pressed="true">Saved records</button>
+              <button class="radar-button" data-ledger-mode="sample" type="button" aria-pressed="false">Sample records</button>
+            </div>
+            <p id="collections-note" class="radar-collections-note"></p>
+          </div>
+          <div class="radar-runway-kpis radar-worklist-kpis">
+            <div><span>All open</span><output id="collections-open">—</output></div>
+            <div><span>Overdue</span><output id="collections-overdue">—</output></div>
+            <div><span>Due in next 14 days</span><output id="collections-upcoming">—</output></div>
+          </div>
+          <div class="radar-worklist-tools">
+            <label><span>Show invoices</span><select id="collections-filter">
+              <option value="all">All open</option>
+              <option value="overdue">Overdue</option>
+              <option value="upcoming">Due in next 14 days</option>
+              <option value="later">Due later</option>
+              <option value="undated">No due date</option>
+            </select></label>
+            <button class="radar-button" id="collections-export" type="button" disabled>Export filtered CSV</button>
+          </div>
+          <p id="collections-empty" class="radar-empty" hidden></p>
+          <div id="collections-table" class="radar-table-wrap" role="region" aria-label="Open invoices and due dates" tabindex="0" hidden>
+            <table class="radar-table">
+              <thead><tr><th scope="col">Invoice</th><th scope="col">Due date</th><th scope="col">Priority</th><th scope="col">Amount</th><th scope="col">Ledger</th></tr></thead>
+              <tbody id="collections-rows"></tbody>
+            </table>
+          </div>
+          <div class="radar-worklist-footer">
+            <p id="collections-summary" role="status"></p>
+            <div id="collections-pages" class="radar-pages" hidden>
+              <button class="radar-button" type="button" id="collections-prev">Previous</button>
+              <button class="radar-button" type="button" id="collections-next">Next</button>
+            </div>
+          </div>
+          <a id="collections-ledger" href="./revenue.html#ledger" class="radar-ledger-link">Open Revenue Control <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="inner workspace-footer">
+    <span>Monumental Streams <span aria-hidden="true">/</span> AICANFEEL</span>
+    <a href="./signal-room.html">Signal Room <span aria-hidden="true">↗</span></a>
+    <a href="./revenue.html">Revenue Control <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
+

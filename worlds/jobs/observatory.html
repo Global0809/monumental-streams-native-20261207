@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#080a0d">
+  <meta name="description" content="Explore the seven stations of Monumental Streams' MO JOBS experience in the Route Observatory.">
+  <title>Route Observatory · MO JOBS | AICANFEEL</title>
+  <link rel="stylesheet" href="./workspace.css">
+  <link rel="stylesheet" href="./observatory.css">
+  <script type="module" src="./observatory.mjs"></script>
+</head>
+<body class="observatory-page">
+  <a class="skip" href="#observatory-stations">Skip to the seven stations</a>
+  <header class="observatory-header">
+    <a class="work-wordmark" href="./" aria-label="MO JOBS rail journey">
+      <i class="rail-mark" aria-hidden="true"></i>
+      <span>MO <strong>JOBS</strong><small>MONUMENTAL STREAMS</small></span>
+    </a>
+    <nav class="observatory-nav" aria-label="MO JOBS experiences">
+      <a href="./?stop=7"><span aria-hidden="true">←</span> <span>Return to the train</span></a>
+      <a href="./signal-room.html">Signal Room <span aria-hidden="true">↗</span></a>
+      <a href="./case-files.html">Case files <span aria-hidden="true">↗</span></a>
+      <a href="./revenue.html?view=sample">Revenue <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="observatory-frame">
+    <canvas id="observatory" aria-hidden="true"></canvas>
+    <div class="observatory-vignette" aria-hidden="true"></div>
+    <div class="observatory-content">
+      <div class="observatory-intro">
+        <p class="observatory-kicker">MO JOBS <span aria-hidden="true">/</span> Line 05</p>
+        <h1>Route<br>Observatory<span>.</span></h1>
+        <p class="observatory-intro-copy">Explore the seven stations that connect looking for work with hiring for it.</p>
+        <p id="observatory-message" hidden>Choose a station to explore the route in reading view.</p>
+      </div>
+
+      <div class="observatory-controls" aria-label="3D map controls">
+        <p>Select a signal to zoom in. Drag to orbit.</p>
+        <div>
+          <button type="button" data-orbit aria-pressed="true">Auto orbit</button>
+          <button type="button" data-overview>Reset view</button>
+        </div>
+      </div>
+
+      <section class="observatory-readout" aria-labelledby="observatory-title">
+        <p class="observatory-kicker" id="observatory-signal">Station 01 / 07</p>
+        <h2 id="observatory-title">Career Terminal</h2>
+        <p id="observatory-copy">Start at the departure platform, where the night train begins its seven-stop journey through MO JOBS.</p>
+        <a id="observatory-link" href="./?stop=1">Visit the departure platform</a>
+      </section>
+
+      <nav class="observatory-index" id="observatory-stations" aria-label="Select a station" tabindex="-1">
+        <button type="button" data-station="0" aria-label="01 Depart" aria-pressed="true"><span>01</span><small>Depart</small></button>
+        <button type="button" data-station="1" aria-label="02 Find jobs" aria-pressed="false"><span>02</span><small>Find jobs</small></button>
+        <button type="button" data-station="2" aria-label="03 Match skills" aria-pressed="false"><span>03</span><small>Match skills</small></button>
+        <button type="button" data-station="3" aria-label="04 Build a résumé" aria-pressed="false"><span>04</span><small>Build a résumé</small></button>
+        <button type="button" data-station="4" aria-label="05 Track applications" aria-pressed="false"><span>05</span><small>Track applications</small></button>
+        <button type="button" data-station="5" aria-label="06 Recruit" aria-pressed="false"><span>06</span><small>Recruit</small></button>
+        <button type="button" data-station="6" aria-label="07 Career Hub" aria-pressed="false"><span>07</span><small>Career Hub</small></button>
+      </nav>
+      <p id="observatory-live" class="observatory-sr" role="status" aria-live="polite"></p>
+      <noscript>
+        <p class="observatory-noscript">Read the seven stops in the <a href="./guide.html">station guide</a>.</p>
+      </noscript>
+    </div>
+  </main>
+</body>
+</html>

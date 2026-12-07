@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#090c10">
+  <meta name="description" content="Follow your MO JOBS application through a cinematic railway and see your next action.">
+  <title>Application Railway · MO JOBS | AICANFEEL</title>
+  <link rel="stylesheet" href="../workspace.css">
+  <link rel="stylesheet" href="./applications.css">
+  <script type="module" src="./applications.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#application-information">Skip to application information</a>
+  <header class="masthead app-mast">
+    <div class="inner masthead-inner">
+      <a class="work-wordmark" href="../" data-public-rail aria-label="MO JOBS railway"><i class="rail-mark" aria-hidden="true"></i><span>MO <strong>JOBS</strong><small>AICANFEEL · MONUMENTAL STREAMS</small></span></a>
+      <nav aria-label="MO JOBS experiences">
+        <a href="./city.html">City search</a>
+        <a href="./workplace.html">Inside the Job</a>
+        <a href="./passport.html">Skills Passport</a>
+      </nav>
+    </div>
+  </header>
+  <main id="application-information" class="app-main inner">
+    <div class="app-intro">
+      <div>
+        <p class="station-kicker"><span></span>MO JOBS</p>
+        <h1>Application<br>railway<span>.</span></h1>
+      </div>
+      <div class="app-intro-meta">
+        <p>Follow your application from submission to the latest update, with interview times and your next action in one place.</p>
+        <label id="app-picker-wrap" class="app-picker" hidden>
+          <span>Choose an application</span>
+          <select id="app-picker" aria-label="Choose an application"></select>
+        </label>
+      </div>
+    </div>
+
+    <div class="app-control-deck">
+      <section id="app-scene" class="app-scene" data-scene="fallback" aria-label="Application stage visualization">
+        <div class="app-fallback" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+        <canvas id="app-canvas" aria-hidden="true"></canvas>
+        <div class="app-vignette" aria-hidden="true"></div>
+        <span class="app-corner app-corner-tl" aria-hidden="true"></span><span class="app-corner app-corner-br" aria-hidden="true"></span>
+        <div class="app-scene-head">
+          <p class="app-mode" id="app-mode">Application railway</p>
+          <a class="app-control" id="app-explore" href="#app-journey-title" hidden>Explore stages</a>
+          <button id="app-return" class="app-control" type="button" hidden>Go to current stage</button>
+        </div>
+        <div class="app-scene-foot">
+          <div>
+            <p id="app-camera-label">Rail view</p>
+            <p id="app-camera-title">Application stages</p>
+          </div>
+          <button id="app-replay" class="app-control" type="button" hidden>Replay sample journey</button>
+        </div>
+      </section>
+
+      <section class="app-panel" aria-labelledby="app-panel-title">
+        <div id="app-panel-data">
+          <p id="app-panel-kicker" class="app-panel-kicker">Application details</p>
+          <h2 id="app-panel-title" tabindex="-1">Follow your application</h2>
+          <p id="app-panel-copy" class="app-copy">Open your private hiring workspace to see your application history or manage an interview.</p>
+          <div id="app-times" class="app-times" hidden></div>
+          <div class="app-panel-actions">
+            <a id="app-primary" class="app-action app-primary" href="https://monumental-mo-jobs-live.globalgupta14.chatgpt.site/live/">Open live hiring</a>
+            <a id="app-secondary" class="app-action" href="./city.html">Explore roles</a>
+            <button id="app-retry" class="app-action" type="button" hidden>Try again</button>
+          </div>
+        </div>
+        <p id="app-record" class="app-record" hidden></p>
+      </section>
+    </div>
+
+    <section class="app-journey" id="app-journey" aria-labelledby="app-journey-title" hidden>
+      <div class="app-journey-heading">
+        <h2 id="app-journey-title" tabindex="-1">Journey stages</h2>
+        <p id="app-route-caption"></p>
+      </div>
+      <ol id="app-stages" class="app-stages"></ol>
+    </section>
+
+    <details id="app-history" class="app-history" hidden>
+      <summary>View status history</summary>
+      <ol id="app-history-list"></ol>
+    </details>
+
+    <p class="app-sr" id="app-message" role="status"></p>
+    <noscript><p>Use <a href="https://monumental-mo-jobs-live.globalgupta14.chatgpt.site/live/">Live Hiring</a> to see your application status.</p></noscript>
+  </main>
+  <footer class="inner workspace-footer app-footer"><span>Monumental Streams / AICANFEEL</span><a href="../signal-room.html" data-public-signal>Signal Room</a><a href="./workplace.html">Inside the Job</a></footer>
+</body>
+</html>

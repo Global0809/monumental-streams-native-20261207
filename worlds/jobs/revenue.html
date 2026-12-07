@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#07080b">
+  <title>Revenue Control · MO JOBS | AICANFEEL</title>
+  <meta name="description" content="Track MO JOBS revenue by stream, manage your ledger and model future scenarios.">
+  <link rel="stylesheet" href="./workspace.css">
+  <link rel="stylesheet" href="./revenue.css">
+  <script type="module" src="./revenue-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#ledger">Skip to the revenue tracker</a>
+  <header class="masthead">
+    <div class="inner masthead-inner">
+      <a class="work-wordmark" href="./" aria-label="MO JOBS rail journey"><i class="rail-mark" aria-hidden="true"></i><span>MO <strong>JOBS</strong><small>Monumental Streams</small></span></a>
+      <div class="arrival-sign"><span class="lamp"></span><span>MJ 05</span><span class="arrival-divider">·</span><span>Employer desk</span></div>
+      <a class="back-link" href="./workspace.html?tab=employer#career-panel"><span aria-hidden="true">↖</span> Employer desk</a>
+    </div>
+  </header>
+  <main class="inner">
+    <section class="station-intro revenue-intro">
+      <div class="station-copy">
+        <p class="station-kicker"><span></span>MO JOBS · Business tools</p>
+        <h1>Revenue Control<span>.</span></h1>
+        <p>Track what you’ve received, what’s still due, and which parts of MO JOBS bring in revenue.</p>
+      </div>
+      <nav class="station-board revenue-directory" aria-label="Revenue tools">
+        <p class="board-caption"><span>Business directory</span><span>GBP</span></p>
+        <a href="#ledger"><span aria-hidden="true">01</span> Revenue tracker <i aria-hidden="true">↘</i></a>
+        <a href="#scenario"><span aria-hidden="true">02</span> Scenario model <i aria-hidden="true">↘</i></a>
+        <a href="./business-radar.html"><span aria-hidden="true">↳</span> Business Radar <i aria-hidden="true">↗</i></a>
+        <a href="./workspace.html?tab=employer#career-panel"><span aria-hidden="true">06</span> Employer desk <i aria-hidden="true">↗</i></a>
+      </nav>
+    </section>
+    <div class="pilot-note"><strong>Browser ledger</strong><span>Enter records manually or try the separate sample ledger. Records are saved in this browser.</span></div>
+    <section id="ledger" class="revenue-mount" aria-label="Revenue tracker">
+      <noscript><p>Enable JavaScript to use the revenue tracker.</p></noscript>
+    </section>
+    <section class="scenario-section" id="scenario" aria-labelledby="scenario-title">
+      <div class="mj-head">
+        <p class="station-kicker"><span></span>Planning</p>
+        <h2 id="scenario-title">Model a revenue scenario.</h2>
+        <p>Adjust monthly volumes and average prices. These illustrative estimates stay separate from the ledger.</p>
+      </div>
+      <form id="scenario-form" class="scenario-model">
+        <div class="scenario-controls">
+          <div class="scenario-column-key" aria-hidden="true"><span>Revenue stream</span><span>Units / month</span><span>Price / unit</span><span>Monthly total</span></div>
+          <div data-scenario-rows></div>
+          <button type="reset" class="rev-btn">Reset assumptions</button>
+        </div>
+        <div class="scenario-totals" aria-label="Scenario totals">
+          <p><span>Estimated monthly revenue</span><output id="monthly-scenario">£0</output></p>
+          <p><span>Annualised at the same monthly volume</span><output id="annual-scenario">£0</output></p>
+          <div class="scenario-mix">
+            <span>Revenue mix</span>
+            <div class="scenario-mix-meter" role="img" aria-label="No revenue" data-scenario-mix></div>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer class="inner workspace-footer">
+    <span>Monumental Streams <span aria-hidden="true">/</span> AICANFEEL</span>
+    <a href="./?stop=7">Career Hub <span aria-hidden="true">↗</span></a>
+    <a href="./signal-room.html?line=finance">Signal Room <span aria-hidden="true">↗</span></a>
+    <a href="./guide.html">Station guide <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+MONUMENTAL STREAMS / PHASE 1
+AICANFEEL · 2026
+
+Edition-studies.txt describes the six exhibition covers and their silent films.
+
+League Spartan Variable, 5.3.0.  Copyright 2020 The League Spartan Project Authors.
+See FONT-League-Spartan.txt for the SIL Open Font License.
+
+Manrope Variable, 5.3.0.  Copyright 2019 The Manrope Project Authors.
+See FONT-Manrope.txt for the SIL Open Font License.
+
+three.js, 0.187.0.  Copyright 2010–2026 three.js authors.
+See three-MIT.txt for the license.
+
+GSAP, 3.15.1.  The package identifies the GSAP standard no-charge license.
+https://gsap.com/standard-license
+
+The Aengel scene and graphic references were supplied by the design owner.
+Monumental project names, project material and AICANFEEL case studies are
+identified separately in the accompanying asset handover.

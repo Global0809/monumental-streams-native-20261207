@@ -1,0 +1,12 @@
+Monumental Streams — Phase 02 exhibition objects
+
+The Atlas meridian, the cinema ribbon and the final moon lighting were created for the AICANFEEL edition.
+
+The film negative adapts four images already present in the Monumental handoff: the Living Atlas cover, Soho, the 1926 reference room, and Newgate. They are excerpted and toned for the moving gallery sculpture.
+
+Lunar surface imagery: NASA's Scientific Visualization Studio. CGI Moon Kit, 2019 color map, prepared by Ernie Wright using Lunar Reconnaissance Orbiter Camera and Lunar Orbiter Laser Altimeter data. https://svs.gsfc.nasa.gov/4720/
+Archived texture: https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_1k.jpg
+SHA-256: b246064f217f8d479df78c49c7c8595a8f5fbda008a72fd539978d2e121e0109
+
+The return sky is an artistic arrangement and lighting study.
+

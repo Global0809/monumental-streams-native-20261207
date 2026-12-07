@@ -1,0 +1,13 @@
+MO Energy / Phase 3 exhibit materials
+
+Grand Tour illustration plates, Agartha chambers, Earth section models, Arcturian guardian, Outer Lands, forest environments and other record illustrations are AICANFEEL's Monumental Streams project assets. The date 2026 on each tape identifies the edition of this catalogue. Named scientific, archival, cultural and spiritual sources appear beside their individual records.
+
+The Arcturian portrait interprets the attributed spiritual story through original digital artwork. Glass Coast, Echo Plateau, Lantern Basin and Makers’ Terraces depict fictional locations. AICANFEEL art-directed these five AI-generated illustrations for Monumental Streams. The guided details describe visible features of the artwork. Each illustration also has an interactive 3D study.
+
+Antarctic ice surface plate
+Howat, Ian, et al. (2022). The Reference Elevation Model of Antarctica – Mosaics, Version 2. Harvard Dataverse, V1. https://doi.org/10.7910/DVN/EBW8UC
+Data supplied by the Polar Geospatial Center. Retrieved 2 December 2026 (India). Archive: https://data.pgc.umn.edu/elev/dem/setsm/REMA/mosaic/v2.0/1km/rema_mosaic_1km_v2.0.tar.gz . Local shaded relief was generated from the unfilled 1 km DEM. The mosaic estimates surface height above the WGS84 ellipsoid. Black marks absent elevation samples. Tones combine illumination and elevation. The exhibit does not provide navigation data.
+
+Antarctic bed elevation plate
+British Antarctic Survey (2024). Bedmap3 – Bed topography of Antarctica – Side 1, 1:10,000,000 scale map. BAS Thematic Map Series, Sheet 3A, Edition 1. Cambridge, British Antarctic Survey. © UK Research and Innovation. Original full sheet resampled to a WebP preview. https://data.bas.ac.uk/items/da90b22b-5eec-4521-8a6f-980c86906813/
+Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/

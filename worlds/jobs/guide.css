@@ -1,0 +1,36 @@
+.guide-hero { padding: clamp(45px, 10vh, 112px) 0 clamp(30px, 7vh, 70px); }
+.guide-hero h1 { font-size: clamp(54px, 8vw, 121px); line-height: .98; font-weight: 200; letter-spacing: -.066em; margin-bottom: 17px; }
+.guide-hero h1 span { color: var(--amber); }
+.guide-hero p:last-child { color: var(--muted); max-width: 54ch; margin: 0; font-size: 17px; }
+.guide-layout { display: grid; grid-template-columns: minmax(160px,.24fr) minmax(0,1fr); gap: clamp(23px,5vw,75px); border-top: 1px solid var(--rail-line); padding-top: 24px; }
+.guide-side { display: grid; gap: 0; align-content: start; }
+.guide-side a { padding: 12px 5px 12px 0; border-bottom: 1px solid var(--rail-line); font: 400 12px/1.4 var(--mono); text-decoration: none; }
+.guide-layout section { margin-bottom: clamp(42px,8vh,88px); scroll-margin-top: 20px; }
+.guide-layout h2 { font-weight: 300; font-size: clamp(28px, 4vw, 46px); letter-spacing: -.045em; line-height: 1.1; margin-bottom: 24px; }
+.guide-route { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rail-line); }
+.guide-route li { display: grid; align-items: baseline; grid-template-columns: 24px minmax(0,1fr) minmax(125px, .32fr); gap: 15px; border-bottom: 1px solid var(--rail-line); padding: 15px 0; }
+.guide-route li > span { color: var(--amber); font: 400 11px/1.4 var(--mono); }
+.guide-route li h3 { font-size: 18px; font-weight: 400; margin: 0 0 4px; }
+.guide-route li p { color: var(--muted); max-width: 49ch; margin: 0; }
+.guide-route li a { font: 400 12px/1.5 var(--mono); text-decoration: none; }
+.walkthrough { margin: 0 0 16px; padding-left: 23px; }
+.walkthrough li { padding: 4px 0; color: var(--muted); }
+.walkthrough li::marker { color: var(--amber); font: 400 12px/1.5 var(--mono); }
+.walkthrough strong { color: var(--white); font-weight: 500; }
+.term-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 0; }
+.term-grid div { padding: 16px; border: 1px solid var(--rail-line); background: var(--panel); }
+.term-grid dt { color: var(--amber); font: 400 13px/1.4 var(--mono); }
+.term-grid dd { margin: 6px 0 0; max-width: 46ch; color: var(--muted); }
+@media(max-width:760px){
+  .guide-layout { grid-template-columns: minmax(0,1fr); }
+  .guide-side { display: flex; gap: 13px; flex-wrap: wrap; }
+}
+@media(max-width:480px){
+  .guide-route li { grid-template-columns: 18px minmax(0,1fr); gap: 8px 11px; }
+  .guide-route li a { grid-column: 2; }
+  .term-grid { grid-template-columns: minmax(0,1fr); }
+}
+.guide-stamp { display: inline-flex; align-items: center; min-height: 38px; margin: 5px 0 0; border: 1px solid #595c62; background: #11161c; padding: 4px 8px; color: var(--amber); font: 400 11px/1.3 var(--mono); }
+.guide-stamp:disabled { color: #b6e3a1; cursor: default; }
+#guide-passport-status { color: var(--amber); }
+#guide-passport-status:empty { display: none; }

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" class="gate">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>One Thread — Monumental Streams | AICANFEEL</title>
+    <meta name="description" content="Explore six chapters of Monumental Streams with AICANFEEL. One red thread connects London, the Time Atlas, MO Movies, MO Energy, forest practice and the return." />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="One Thread — The Memory Splicer | Monumental Streams" />
+    <meta property="og:description" content="Fly with the silver-suited Memory Splicer. His two filmstrips carry six chapters of Monumental Streams." />
+    <meta property="og:url" content="https://global0809.github.io/monumental-one-thread-flight-39db6f6/editions/particle-reveal-3cf6bd0c/" />
+    <meta property="og:image" content="https://global0809.github.io/monumental-one-thread-flight-39db6f6/editions/particle-reveal-3cf6bd0c/monumental/media/splicer-share.jpg" />
+    <meta property="og:image:width" content="1280" /><meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="The silver Memory Splicer astronaut and his two amber filmstrips above six frames from Monumental Streams." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./monumental/media/monumental-emblem.webp" />
+    <link rel="preload" href="./fonts/geist-latin-var.woff" as="font" type="font/woff" crossorigin />
+    <script defer src="./gate-particles.js?v=87d789cf91"></script>
+    <script type="module" src="./phase2-bridge.js"></script>
+    <script type="module" src="./phase2-bootstrap.js?v=a27492ccd7"></script>
+    <script type="module" src="./monumental/exhibition-viewer.mjs?v=900ecf8ebd"></script>
+        <link rel="stylesheet" crossorigin href="./assets/phase2.css">
+    <link rel="stylesheet" href="./phase2.css">
+    <link rel="stylesheet" href="./title-sequence.css?v=734731646b">
+    <link rel="stylesheet" href="./exhibition-finish.css">
+    <link rel="stylesheet" href="./splicer.css?v=876856a2e0">
+    <link rel="stylesheet" href="./gate-particles.css?v=622e2e3d42">
+    <script type="module" src="./splicer.mjs?v=b05bb7a69a"></script>
+    <meta name="robots" content="noindex,nofollow">
+  </head>
+  <body>
+    <a class="phase-skip" href="./guide.html">Read the six chapters</a>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="scroll" aria-hidden="true"></div>
+
+    <footer class="footer" id="footer">
+      <div class="ft-bar">
+        <div class="ft-l">
+          <p class="ft-kick mono"><span class="ft-dot" aria-hidden="true"></span>Monumental Streams · Phase 02</p>
+          <h2 class="ft-title">What will you <em>carry forward?</em></h2>
+        </div>
+        <div class="ft-r">
+          <a class="ft-mail" id="phase2-onward" href="./guide.html#note">Take one thought with you<span aria-hidden="true">→</span></a>
+          <nav class="ft-links mono" aria-label="Field guide">
+            <a href="./guide.html">Chapter guide ↗</a>
+            <a href="./guide.html#terms">Glossary ↗</a>
+            <a href="./guide.html#note">Field note ↗</a>
+          </nav>
+        </div>
+        <div class="ft-base mono">
+          <span>Monumental Streams · AICANFEEL</span>
+          <button class="ft-again mono" data-jump="0">Begin again ↑</button>
+        </div>
+      </div>
+    </footer>
+
+    <main id="ui">
+      <header class="top">
+        <a class="mark" href="#" data-jump="0" aria-label="Monumental Streams — back to start">
+          <span class="mark-pic" aria-hidden="true"><img src="./monumental/media/monumental-emblem.webp" alt="" onerror="this.remove()" /><b>MS</b></span>
+          <span class="mark-word">AICANFEEL</span>
+        </a>
+        <div class="counter mono" aria-live="polite"><span id="count-now">00</span><span class="counter-sep">/</span><span>06</span></div>
+        <div class="top-r">
+          <button class="mono" id="splicer-open" type="button" aria-expanded="false" aria-controls="splicer-controls"><span class="splicer-aperture" aria-hidden="true">◉</span> Astronaut</button>
+          <button class="sound-btn mono" id="sound-btn" aria-pressed="false" aria-label="Sound">Sound <span>off</span></button>
+          <button class="index-btn mono" id="index-btn" aria-expanded="false" aria-controls="index">Index</button>
+        </div>
+      </header>
+
+      <section class="intro" id="intro">
+        <p class="intro-kicker mono">One Thread <span aria-hidden="true">/</span> Phase 02</p>
+        <h1 class="intro-title"><span>Monumental</span> <em>Streams.</em></h1>
+        <p class="intro-now"><i aria-hidden="true"></i>An atlas of places, stories and possible worlds.</p>
+      </section>
+
+      <section class="chapter" id="chapter" aria-live="polite">
+        <div class="ch-meta mono"><span class="ch-num" id="ch-num">01</span><span class="ch-rule"></span><span class="ch-kicker">Chapter</span></div>
+        <h2 class="ch-title" id="ch-title"></h2>
+        <p class="ch-line" id="ch-line"></p>
+        <dl class="ch-stats" id="ch-stats"></dl>
+      </section>
+
+      <div class="work-labels" id="work-labels"></div>
+      <div class="frame-tags" id="frame-tags" aria-hidden="true"></div>
+
+      <section class="finale" id="finale">
+        <p class="finale-kicker mono">Place · Memory · Perspective</p>
+        <h2 class="finale-title">Every world. <em>One thread.</em></h2>
+      </section>
+
+      <nav class="rail" id="rail" aria-label="Chapters"></nav>
+
+      <div class="scroll-cue mono" id="cue"><span>Scroll</span><i></i></div>
+
+      <!-- the way to the simple card portfolio: a word pill and an arrow pill -->
+      <a class="basic" href="./guide.html" aria-label="Visit the chapter guide">
+        <span class="basic-pill">Visit chapter guide</span>
+        <span class="basic-pill basic-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+      </a>
+
+      <nav class="index open" id="index" aria-label="Chapter index">
+        <ol id="index-list"></ol>
+      </nav>
+    </main>
+
+    <aside id="splicer-controls" aria-labelledby="splicer-name" hidden>
+      <header class="splicer-heading"><div><p>MONUMENTAL FILM UNIT</p><h2 id="splicer-name">Memory <em>Splicer.</em></h2></div><button id="splicer-hide" type="button" aria-label="Close astronaut controls">×</button></header>
+      <button id="splicer-find" type="button">Go to his flight <span aria-hidden="true">↗</span></button>
+      <fieldset class="splicer-acts"><legend>Gesture</legend><button type="button" data-astronaut-cue="wave">Wave</button><button type="button" data-astronaut-cue="wonder">Wonder</button><button type="button" data-astronaut-cue="heart">Hand to heart</button><button type="button" data-astronaut-cue="brace">Brace</button></fieldset>
+      <details id="splicer-hardware"><summary>Camera mechanisms</summary><div class="splicer-mechs"><button type="button" data-astronaut-cue="iris">Lens iris</button><button type="button" data-astronaut-cue="focus">Focus ring</button><button type="button" data-astronaut-cue="filter">Lens filter</button><button type="button" data-astronaut-cue="slate">Clapper</button><button type="button" data-astronaut-cue="antenna">Antenna</button><button type="button" data-astronaut-cue="loupe">Loupe</button></div></details>
+      <div class="splicer-transport"><span>Film transport</span><button type="button" data-astronaut-cue="transport" aria-pressed="true">Reel turning</button></div>
+      <button id="splicer-watch" type="button"><span class="splicer-play" aria-hidden="true">▶</span><span>Watch his film</span><small>00:30</small></button>
+      <span id="splicer-status" class="splicer-sr" role="status"></span>
+    </aside>
+    <dialog id="splicer-screen" aria-labelledby="splicer-screen-title">
+      <article><header class="splicer-screen-head"><div><p>MONUMENTAL STREAMS <span>/</span> FILM UNIT</p><h2 id="splicer-screen-title">One <em>Thread.</em></h2></div><button type="button" id="splicer-return">Return to flight <span aria-hidden="true">×</span></button></header>
+      <video id="splicer-film" controls playsinline preload="none" aria-label="One Thread, a thirty-second film through the six chapters" data-media="./monumental/media/splicer-one-thread.mp4?v=1cd01bd4a6" data-poster="./monumental/media/splicer-one-thread.webp?v=2cf1d081b5"><track kind="captions" srclang="en" label="English captions" src="./monumental/media/splicer-one-thread.vtt"></video>
+      <div class="splicer-film-foot"><nav class="splicer-markers" aria-label="Jump to a scene in the film"><button type="button" data-splicer-second="2.5"><span>01</span> Living Atlas</button><button type="button" data-splicer-second="6.25"><span>02</span> Time Relay</button><button type="button" data-splicer-second="10"><span>03</span> MO Movies</button><button type="button" data-splicer-second="13.75"><span>04</span> MO Energy</button><button type="button" data-splicer-second="17.75"><span>05</span> Forest Practice</button><button type="button" data-splicer-second="21.5"><span>06</span> The Return</button></nav><p class="splicer-credit">AICANFEEL <span>/</span> 00:30</p></div>
+      <details class="splicer-description"><summary>Film description &amp; credits</summary><p>The astronaut’s projector opens on London and the historical Harlem reading room. The film enters the imagined MO Movies screening chamber, the MO Energy observatory and a forest practice space. It returns to Perspective Studio, then to the astronaut who carried the reel. Instrumental score. <a href="./monumental/credits.html#splicer" target="_blank" rel="noopener">Film credits ↗</a></p></details></article>
+    </dialog>
+    <div class="work-modal" id="work-modal" role="dialog" aria-modal="true" aria-labelledby="wm-title" aria-hidden="true">
+      <div class="wm-backdrop" data-close></div>
+      <article class="wm-glass">
+        <header class="wm-head">
+          <h3 class="wm-title" id="wm-title"></h3>
+          <p class="wm-desc" id="wm-desc"></p>
+          <button class="wm-close" data-close aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+        </header>
+        <div class="wm-stage" id="wm-stage"></div>
+        <footer class="wm-foot">
+          <div class="wm-thumbs" id="wm-thumbs"></div>
+          <nav class="wm-nav" aria-label="Media"><button id="wm-prev" aria-label="Previous">←</button><button id="wm-next" aria-label="Next">→</button></nav>
+        </footer>
+      </article>
+    </div>
+
+    <section id="loader" aria-labelledby="field-title">
+      <div class="field-surface" aria-hidden="true">
+        <div class="field-fallback"></div>
+        <canvas id="gate-field"></canvas>
+      </div>
+      <div class="field-mast">
+        <span class="field-imprint">AICANFEEL<span class="field-slash" aria-hidden="true">/</span><span>Monumental Streams</span></span>
+        <a href="./guide.html" class="field-guide">Field guide <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="field-foot">
+        <div class="field-heading">
+          <p class="field-phase">Phase 02</p>
+          <h1 id="field-title">One <em>Thread</em></h1>
+        </div>
+        <div class="field-access">
+          <div class="loader-enter">
+            <button type="button" class="enter-btn on" data-enter="sound">Enter with sound <span aria-hidden="true">↗</span></button>
+            <button type="button" class="enter-btn" data-enter="mute">Enter muted</button>
+          </div>
+          <div class="field-loading" role="status">
+            <span class="loader-k">Loading experience</span>
+            <span class="loader-bar" aria-hidden="true"><i id="loader-fill"></i></span>
+            <span class="field-percent" aria-hidden="true"><span id="loader-p">000</span>%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <a hidden id="phase2-recovery" href="./guide.html">Open the chapter guide</a>
+    <noscript><a id="phase2-recovery-noscript" style="position:fixed;z-index:5000;inset:auto 0 10%;text-align:center;color:#fff" href="./guide.html">Open the six-chapter field guide</a></noscript>
+    <div id="cursor" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"></i></div>
+
+    </body>
+</html>

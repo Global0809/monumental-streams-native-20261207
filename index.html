@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1018">
+  <meta name="description" content="Monumental Streams. Five worlds, one passage. An interactive AICANFEEL experience.">
+  <title>Monumental Streams · AICANFEEL</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <div id="experience" class="experience" data-hero-state="loading">
+    <a class="skip-link" href="#phase-dock" data-skip>Skip to phase navigation</a>
+    <header class="header" id="header">
+      <a class="brand" href="#/" aria-label="Monumental Streams, return to the Passage">
+        <img src="./mark.svg" alt="" width="30" height="30">
+        <span>Monumental<span class="brand-secondary"> Streams</span></span>
+      </a>
+      <div class="header-current" id="header-current" hidden></div>
+      <nav class="header-controls" aria-label="Experience controls">
+        <button id="source-return" class="quiet-button source-return" type="button" hidden>Return to MyWeb</button>
+        <a id="next-phase" class="quiet-button next-phase" hidden></a>
+        <a id="back-link" href="#/" class="quiet-button back-link" aria-label="Return to the Passage" hidden><span aria-hidden="true">←</span> <span>The Passage</span></a>
+        <button id="open-index" class="quiet-button index-button" type="button" aria-haspopup="dialog" aria-controls="chapter-index">
+          <span class="index-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Phases</span>
+        </button>
+      </nav>
+    </header>
+    <main id="passage" class="passage" aria-labelledby="experience-title">
+      <div id="hero-scene" class="hero-scene"></div>
+      <div class="scene-shade" aria-hidden="true"></div>
+      <div class="passage-copy">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> The Passage</p>
+        <h1 id="experience-title">Monumental<br>Streams<span>.</span></h1>
+        <p class="passage-description">Five worlds connected by one passage.</p>
+        <button id="enter-selected" class="primary-button" type="button">Enter Exhibition <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="passage-guide" id="passage-guide">
+        <span aria-hidden="true" class="guide-cross">✦</span>
+        <span class="guide-fallback">Choose a phase below</span>
+      </div>
+      <nav class="dock" id="phase-dock" aria-label="Explore the five phases" tabindex="-1"></nav>
+    </main>
+
+    <section class="phase-stage" id="phase-stage" aria-label="Current phase" hidden>
+      <div class="phase-mount" id="phase-mount"></div>
+      <div id="phase-status" class="phase-status" role="status" hidden>
+        <div class="status-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <p id="phase-status-label">Opening phase</p>
+        <p id="phase-status-detail" class="status-detail"></p>
+        <div class="status-actions">
+          <button id="retry-phase" class="quiet-button" type="button" hidden>Retry</button>
+          <a id="open-phase-window" class="quiet-button" target="_blank" rel="noopener" hidden>Open phase in a new tab ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="phase-transition" aria-hidden="true"></div>
+    <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
+    <p class="service-notice" id="service-notice" role="status" hidden></p>
+  </div>
+
+  <dialog id="chapter-index" class="chapter-index" aria-labelledby="index-title">
+    <div class="index-header">
+      <img src="./mark.svg" alt="" width="30" height="30">
+      <h2 id="index-title">The Passage</h2>
+      <form method="dialog"><button class="quiet-button close-index" aria-label="Close phase navigation">✕</button></form>
+    </div>
+    <nav id="index-list" class="index-list" aria-label="Phase directory"></nav>
+    <div class="index-settings">
+      <label for="motion-setting">Reduce motion</label>
+      <input id="motion-setting" class="motion-switch" type="checkbox">
+    </div>
+    <footer class="index-footer"><a href="#/" data-index-home>Return to the Passage</a><span>By AICANFEEL</span></footer>
+  </dialog>
+
+  <noscript>
+    <section class="no-script" aria-label="Monumental Streams phases">
+      <h1>Monumental Streams</h1>
+      <p>Enable JavaScript to use the interactive Passage and explore the phases.</p>
+    </section>
+  </noscript>
+</body>
+</html>

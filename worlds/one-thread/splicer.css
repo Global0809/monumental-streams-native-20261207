@@ -1,0 +1,82 @@
+#splicer-open, #splicer-controls, #splicer-screen {font-family:Geist,Arial,sans-serif}
+/* Give the two bends a clear silhouette. The header keeps the chapter index
+   and the astronaut controls accessible throughout the moving camera shot. */
+html.flight-pass-shot #ui :is(#chapter,#work-labels,#frame-tags,#rail,#finale,#cue) {
+  opacity:0!important;
+  visibility:hidden;
+  pointer-events:none;
+}
+#splicer-open {pointer-events:auto;display:inline-flex;align-items:center;gap:7px;color:#e7e3dc;min-height:36px;line-height:1;background:none;border:0;padding:0;cursor:pointer}
+#splicer-open:hover,#splicer-open[aria-expanded="true"] {color:#ffa588}
+.splicer-aperture {font:16px/1 Georgia,serif;color:#ff997c}
+#splicer-controls {--rule:#3d3935;position:fixed;z-index:9;top:clamp(54px,5.5vw,92px);right:var(--gutter,32px);width:min(279px,calc(100vw - 32px));box-sizing:border-box;max-height:calc(100dvh - 85px);overflow:auto;overscroll-behavior:contain;color:#f4efe7;background:rgba(21,22,21,.97);border:1px solid #4f4c46;border-radius:5px;box-shadow:0 12px 48px #0008;padding:18px;color-scheme:dark;scrollbar-width:thin}
+#splicer-controls[hidden],html.gate #splicer-controls,body.phase2-dialog #splicer-controls {display:none}
+#splicer-controls button,#splicer-screen button {font:inherit;color:inherit;cursor:pointer;text-align:left}
+#splicer-controls button:focus-visible,#splicer-controls summary:focus-visible,#splicer-screen :focus-visible,#splicer-open:focus-visible {outline:2px solid #ffac89;outline-offset:3px}
+.splicer-heading,.splicer-screen-head,.splicer-film-foot,.splicer-transport {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.splicer-heading {align-items:flex-start}
+.splicer-heading p,.splicer-screen-head p,.splicer-credit {font:500 9px/1.2 Geist,Arial,sans-serif;letter-spacing:.15em;margin:0}
+.splicer-heading p {color:#d8a48b}
+.splicer-heading h2,.splicer-screen-head h2 {font:400 26px/1.05 Geist,Arial,sans-serif;letter-spacing:-.055em;margin:6px 0 0}
+.splicer-heading em,.splicer-screen-head em {font-family:Georgia,serif;font-weight:400;letter-spacing:-.065em}
+#splicer-hide {background:transparent;border:0;color:#bdb7ad;font-size:22px!important;line-height:1;padding:0 4px 8px 8px}
+#splicer-find {display:flex;align-items:center;justify-content:space-between;border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);width:100%;padding:10px 0;margin:15px 0 10px;background:none;font-size:13px!important}
+#splicer-find span {color:#f3a086}
+.splicer-acts {display:flex;flex-wrap:wrap;gap:5px;border:0;padding:0;margin:0 0 10px}
+.splicer-acts legend,.splicer-transport>span,#splicer-hardware summary {font:500 11px/1.35 Geist,Arial,sans-serif;color:#ccc7bf}
+.splicer-acts legend {margin-bottom:6px}
+.splicer-acts button,.splicer-mechs button {border:1px solid #59534b;background:transparent;padding:6px 8px;border-radius:3px;font-size:12px!important}
+.splicer-acts button:hover,.splicer-mechs button:hover,.splicer-acts button[data-playing],.splicer-mechs button[data-playing] {background:#f0e6d6;color:#201e1a!important;border-color:#f0e6d6}
+#splicer-hardware {border-block:1px solid var(--rule);padding:8px 0}
+#splicer-hardware summary,.splicer-description summary {cursor:pointer;min-height:23px;align-content:center}
+.splicer-mechs {display:flex;flex-wrap:wrap;gap:4px;margin:5px 0 3px}
+.splicer-transport {padding:9px 0}
+.splicer-transport button {border:0;background:none;font-size:11px!important;min-height:25px;padding:4px}
+.splicer-transport button::before {display:inline-block;content:"";width:6px;height:6px;border-radius:50%;background:#817b74;margin-right:6px}
+.splicer-transport button[aria-pressed=true]::before {background:#f7a486}
+#splicer-watch {display:flex;align-items:center;gap:9px;background:#f2eadc;color:#20201c!important;border:0;width:100%;border-radius:3px;padding:11px;font-size:13px!important}
+#splicer-watch:hover {background:#fff7e9}
+#splicer-watch small {margin-left:auto;font-size:10px;letter-spacing:.04em}
+.splicer-play {font-size:11px}
+.splicer-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#splicer-screen {box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(960px,93vw,calc((100dvh - 162px)*1.78));min-width:min(360px,94vw);max-height:94dvh;overflow:auto;padding:0;background:#131411;border:1px solid #524d45;border-radius:5px;color:#f5eee0;color-scheme:dark;box-shadow:0 20px 100px #0009;overscroll-behavior:contain}
+#splicer-screen::backdrop {background:rgb(6 6 5/.92)}
+#splicer-screen[open] {animation:splicer-project .42s cubic-bezier(.16,1,.3,1) both}
+@keyframes splicer-project {from {opacity:0;transform:translateY(7px) scale(.988)}to {opacity:1;transform:none}}
+.splicer-screen-head {padding:12px 16px}
+.splicer-screen-head h2 {font-size:28px;line-height:.95;margin-top:3px}
+.splicer-screen-head p {font-size:8px;color:#d8c9b7}
+.splicer-screen-head p span,.splicer-credit span {color:#e39372;padding-inline:.3em}
+#splicer-return {font-size:12px!important;color:#f1eadd;background:transparent;border:1px solid #555048;border-radius:20px;padding:8px 12px;white-space:nowrap}
+#splicer-return span {margin-left:6px}
+#splicer-film {display:block;width:100%;aspect-ratio:16/9;max-height:66dvh;background:#070808}
+.splicer-film-foot {padding:9px 14px;align-items:flex-start;flex-wrap:wrap;gap:6px}
+.splicer-markers {display:flex;gap:4px;flex-wrap:wrap}
+.splicer-markers button {background:transparent;border:0;border-bottom:1px solid transparent;padding:5px 3px;font-size:11px!important}
+.splicer-markers button span {color:#c18f77;font-size:9px}
+.splicer-markers button[aria-current=true],.splicer-markers button:hover {border-color:#e8987b}
+.splicer-credit {align-self:center;color:#cac2b4;font-size:8px;white-space:nowrap}
+.splicer-description {padding:0 16px 10px;font-size:11px;line-height:1.5;color:#c7c0b6}
+.splicer-description p {margin:4px 0}
+.splicer-description a {color:#ffe0cc;text-decoration:underline}
+html.splicer-screening {overflow:hidden!important}
+@media (max-width:740px) {
+  #ui .top-r {gap:clamp(9px,2.4vw,16px)}
+  #ui .top .mark-word {font-size:clamp(10px,2.3vw,13px)}
+  #splicer-open {font-size:10px;gap:3px}
+  .splicer-aperture {font-size:13px}
+  #splicer-controls {right:10px;left:10px;top:auto;bottom:max(10px,env(safe-area-inset-bottom));width:auto;max-height:min(43dvh,360px);padding:12px 14px;border-radius:6px}
+  #splicer-controls .splicer-heading h2 {font-size:22px}
+  #splicer-controls .splicer-heading p {font-size:8px}
+  #splicer-find {margin:8px 0;padding:7px 0}
+  .splicer-acts {gap:5px;margin:0 0 8px}
+  .splicer-acts button,.splicer-mechs button {min-height:29px}
+  #splicer-hardware {padding:5px 0}
+  .splicer-transport {padding:4px 0}
+  #splicer-screen {width:94vw}
+  .splicer-markers {display:grid;grid-template-columns:repeat(3,auto);gap:2px 8px}
+  .splicer-credit {display:none}
+}
+@media (max-height:480px) {#splicer-controls {top:44px;max-height:calc(100dvh - 51px)}#splicer-screen {width:min(720px,95vw);max-height:95dvh}#splicer-film {max-height:58dvh}}
+@media (prefers-reduced-motion:reduce) {#splicer-screen[open] {animation:none}}
+

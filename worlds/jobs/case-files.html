@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#07080b">
+  <meta name="description" content="Play two fictional MO JOBS case files. Choose the next move as a candidate or employer.">
+  <title>Case Files · MO JOBS | AICANFEEL</title>
+  <link rel="stylesheet" href="./workspace.css">
+  <link rel="stylesheet" href="./case-files.css">
+  <script type="module" src="./case-files.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#dispatch">Skip to case files</a>
+  <header class="masthead">
+    <div class="inner masthead-inner">
+      <a class="work-wordmark" href="./" aria-label="MO JOBS rail journey"><i class="rail-mark" aria-hidden="true"></i><span>MO <strong>JOBS</strong><small>Monumental Streams</small></span></a>
+      <div class="arrival-sign"><span class="lamp"></span><span>MJ 05</span><span aria-hidden="true">·</span><span>London pilot</span></div>
+      <a class="back-link" href="./?stop=7"><span aria-hidden="true">↖</span> Career Hub</a>
+    </div>
+  </header>
+  <main id="dispatch">
+    <header class="dispatch-hero">
+      <canvas id="dispatch-map" aria-hidden="true"></canvas>
+      <div class="inner dispatch-hero-inner">
+        <p class="station-kicker"><span></span>MO JOBS · Career Hub</p>
+        <h1>Case Files<span>.</span></h1>
+        <p>Take a seat on either side of a hiring decision.</p>
+      </div>
+      <div class="dispatch-hero-end" aria-hidden="true"><span></span><span></span><span></span></div>
+    </header>
+    <div class="inner dispatch-body">
+      <div class="dispatch-selector" role="group" aria-label="Choose a case file" hidden data-case-controls>
+        <button type="button" data-case="candidate" aria-pressed="true"><span aria-hidden="true">01</span><strong>Candidate</strong><span aria-hidden="true">↗</span></button>
+        <button type="button" data-case="employer" aria-pressed="false"><span aria-hidden="true">02</span><strong>Employer</strong><span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="dispatch-layout" hidden data-case-controls>
+        <section class="dispatch-panel" aria-labelledby="case-question">
+          <p class="dispatch-brief" id="case-brief"></p>
+          <h2 id="case-question" tabindex="-1"></h2>
+          <p class="dispatch-context" id="case-context"></p>
+          <div class="dispatch-decisions" id="case-choices"></div>
+          <button class="dispatch-reset" type="button" id="case-reset" hidden><span aria-hidden="true">↺</span> Replay case</button>
+        </section>
+        <aside class="dispatch-board" aria-labelledby="case-log-title">
+          <h2 id="case-log-title">Dispatch log</h2>
+          <ol id="case-log"></ol>
+          <p>Fictional walkthrough. Decisions stay in this case file.</p>
+        </aside>
+      </div>
+      <p data-case-fallback>Enable JavaScript to play the case files, or open a MO JOBS tool below.</p>
+    </div>
+  </main>
+  <footer class="inner workspace-footer">
+    <span>Monumental Streams <span aria-hidden="true">/</span> AICANFEEL</span>
+    <a href="./observatory.html">Observatory <span aria-hidden="true">↗</span></a>
+    <a href="./workspace.html?tab=opportunities#career-panel">Career workspace <span aria-hidden="true">↗</span></a>
+    <a href="./workspace.html?tab=employer#career-panel">Employer desk <span aria-hidden="true">↗</span></a>
+    <a href="./revenue.html?view=sample">Revenue Control <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

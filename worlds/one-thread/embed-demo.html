@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Phase 2 integration preview · AICANFEEL</title>
+<style>@font-face{font-family:Geist;src:url('./fonts/geist-latin-var.woff')}*{box-sizing:border-box}body{margin:0;background:#141414;color:#faf9f6;font:14px Geist,Arial,sans-serif;height:100dvh;display:flex;flex-direction:column}header{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;padding:9px 20px;border-bottom:1px solid #333}header span{color:#c9c5bf}iframe{width:100%;flex:1;min-height:0;border:0;background:#000}main{margin:auto;max-width:36rem;padding:25px}main[hidden],iframe[hidden]{display:none}a,button{color:inherit}button{padding:8px 14px;background:#292929;border:1px solid #777;border-radius:18px;cursor:pointer}a:focus-visible,button:focus-visible{outline:2px solid white}</style></head>
+<body><header><strong>Phase 2 integration preview</strong><span id="status" role="status">Connecting…</span></header>
+<iframe id="phase" title="Monumental Streams, Phase Two" src="./index.html" allow="autoplay; fullscreen" allowfullscreen></iframe>
+<main id="handoff" hidden><h1>Phase 2 returned control to the host.</h1><p>In the combined website, the host opens Phase 3 here.</p><button id="restart" type="button">Reopen Phase 2</button></main>
+<script type="module">
+import {attachPhase2} from './host-example.mjs';
+const frame = document.querySelector('#phase'), status = document.querySelector('#status'), finish = document.querySelector('#handoff');
+let detach;
+function mount(){
+  detach = attachPhase2(frame,{
+    onEvent(event){if(event.type === 'connected') status.textContent='Connected · '+event.view;
+      if(event.type === 'chapter') status.textContent=event.index ? 'Chapter '+event.index+' of 6' : 'Opening';
+    },
+    onContinue(){detach();frame.hidden=true;frame.removeAttribute('src');finish.hidden=false;status.textContent='Handoff received';document.querySelector('#restart').focus();}
+  });
+}
+document.querySelector('#restart').addEventListener('click',()=>{frame.hidden=false;finish.hidden=true;frame.src='./index.html';mount();});
+mount();
+</script></body></html>
+

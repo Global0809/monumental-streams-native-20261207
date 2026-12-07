@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#070a0f">
+  <meta name="description" content="Compare MO JOBS roles, plan your next skill, rehearse an interview and schedule your own follow-up.">
+  <title>Candidate Flight Deck · MO JOBS | AICANFEEL</title>
+  <link rel="stylesheet" href="./workspace.css">
+  <link rel="stylesheet" href="./candidate-lab.css">
+  <script type="module" src="./candidate-lab.mjs"></script>
+</head>
+<body class="flight-page">
+  <a class="skip" href="#flight-tools">Skip to candidate tools</a>
+  <header class="masthead">
+    <div class="inner masthead-inner">
+      <a class="work-wordmark" href="./" aria-label="MO JOBS rail journey"><i class="rail-mark" aria-hidden="true"></i><span>MO <strong>JOBS</strong><small>Monumental Streams</small></span></a>
+      <div class="arrival-sign"><span class="lamp"></span><span>MJ 05</span><span aria-hidden="true">·</span><span>London pilot</span></div>
+      <a class="back-link" href="./workspace.html?tab=opportunities#career-panel"><span aria-hidden="true">↖</span> Opportunities</a>
+    </div>
+  </header>
+  <main>
+    <header class="flight-hero">
+      <canvas id="flight-diagram" aria-hidden="true"></canvas>
+      <div class="inner flight-opening">
+        <p class="station-kicker"><span></span>MO JOBS · Candidate tools</p>
+        <h1>Candidate<br>Flight Deck<span>.</span></h1>
+        <p>Compare two roles, prepare your evidence and get the next conversation on your calendar.</p>
+      </div>
+    </header>
+    <div class="inner">
+      <p class="flight-fallback" id="flight-fallback">Enable JavaScript to use the Flight Deck, or <a href="./workspace.html?tab=opportunities#career-panel">browse the MO JOBS opportunities</a>.</p>
+      <div class="flight-tools" id="flight-tools" hidden>
+        <nav class="flight-route" aria-label="Candidate tools">
+          <a href="#compare" aria-current="location"><span aria-hidden="true">01</span> Compare roles</a>
+          <a href="#plan"><span aria-hidden="true">02</span> Skill plan</a>
+          <a href="#rehearsal"><span aria-hidden="true">03</span> Rehearsal</a>
+          <a href="#schedule"><span aria-hidden="true">04</span> Schedule</a>
+        </nav>
+        <div class="flight-notice">
+          <span>Fictional pilot roles. Your plans, draft notes and events stay in this browser.</span>
+          <span data-storage-warning hidden>Browser storage is unavailable. Your work will stay on this open page.</span>
+        </div>
+
+        <section class="flight-stage" id="compare" aria-labelledby="compare-title">
+          <div class="flight-stage-header">
+            <div>
+              <p class="flight-section-index" aria-hidden="true">01 / Role comparison</p>
+              <h2 id="compare-title">Compare two roles</h2>
+              <p>See where your evidence supports each requirement and where you could prepare more.</p>
+            </div>
+            <div class="flight-profile">
+              <p id="flight-profile-context"></p>
+              <button type="button" class="flight-button" id="flight-switch-profile"></button>
+            </div>
+          </div>
+          <div class="flight-comparison" id="flight-comparison"></div>
+        </section>
+
+        <section class="flight-stage" id="plan" aria-labelledby="plan-title">
+          <div class="flight-stage-header">
+            <div>
+              <p class="flight-section-index" aria-hidden="true">02 / Skill plan</p>
+              <h2 id="plan-title" tabindex="-1">Plan the next step</h2>
+              <p>Pick a gap and turn it into an action with a due date.</p>
+            </div>
+          </div>
+          <div class="flight-workbench">
+            <form id="flight-plan-form" class="flight-form">
+              <label>Role<select name="role" required></select></label>
+              <label>Requirement<select name="requirement" required></select></label>
+              <label>Next action<textarea name="action" rows="2" maxlength="280" required placeholder="Ask whether training is offered and compare two course dates."></textarea></label>
+              <label>Due date<input type="date" name="due" required></label>
+              <div class="flight-actions">
+                <button type="submit" class="flight-button flight-button-primary">Save skill step</button>
+                <button type="button" class="flight-button" data-plan-cancel hidden>Cancel edit</button>
+              </div>
+              <p class="flight-status" data-status="plan" role="status"></p>
+            </form>
+            <div class="flight-records">
+              <h3>Skill steps <span id="flight-plan-count"></span></h3>
+              <div id="flight-plans"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="flight-stage" id="rehearsal" aria-labelledby="rehearsal-title">
+          <div class="flight-stage-header">
+            <div>
+              <p class="flight-section-index" aria-hidden="true">03 / Interview rehearsal</p>
+              <h2 id="rehearsal-title" tabindex="-1">Rehearse a real example</h2>
+              <p>Use STAR: situation, task, action and result. Keep the example grounded in something you did.</p>
+            </div>
+          </div>
+          <div class="flight-workbench flight-rehearsal">
+            <aside class="flight-prompt">
+              <div class="flight-form flight-prompt-options">
+                <label for="flight-rehearsal-role">Role<select id="flight-rehearsal-role"></select></label>
+                <label for="flight-rehearsal-prompt">Prompt<select id="flight-rehearsal-prompt"></select></label>
+              </div>
+              <blockquote id="flight-question"></blockquote>
+              <details id="flight-exercise">
+                <summary>Role practice exercise</summary>
+                <p></p>
+              </details>
+            </aside>
+            <form class="flight-form flight-rehearsal-form" id="flight-rehearsal">
+              <label>Situation<textarea name="situation" rows="2" maxlength="550" placeholder="What was happening?"></textarea></label>
+              <label>Task<textarea name="task" rows="2" maxlength="550" placeholder="What did you need to do?"></textarea></label>
+              <label>Action<textarea name="action" rows="2" maxlength="550" placeholder="What steps did you personally take?"></textarea></label>
+              <label>Result<textarea name="result" rows="2" maxlength="550" placeholder="What changed, and what did you learn?"></textarea></label>
+              <div class="flight-actions">
+                <button type="submit" class="flight-button flight-button-primary">Save rehearsal notes</button>
+                <button type="button" class="flight-button" data-export-notes>Download notes</button>
+              </div>
+              <p class="flight-status" data-status="rehearsal" role="status"></p>
+            </form>
+          </div>
+        </section>
+
+        <section class="flight-stage" id="schedule" aria-labelledby="schedule-title">
+          <div class="flight-stage-header">
+            <div>
+              <p class="flight-section-index" aria-hidden="true">04 / Schedule</p>
+              <h2 id="schedule-title">Set an interview or follow-up</h2>
+              <p>Save a personal reminder and download a calendar file to import into your calendar app.</p>
+            </div>
+          </div>
+          <div class="flight-workbench">
+            <form id="flight-event-form" class="flight-form">
+              <label>Role<select name="role" required></select></label>
+              <div class="flight-form-grid">
+                <label>Event<select name="kind"><option>Interview</option><option>Follow-up</option></select></label>
+                <label>Duration<select name="duration"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select></label>
+                <label>Date<input type="date" name="date" required></label>
+                <label>Time<input type="time" name="time" required></label>
+              </div>
+              <label>Timezone<select name="timezone" required></select></label>
+              <label data-calendar-fold hidden>Repeated clock time<select name="fold"><option value="earlier">Earlier occurrence</option><option value="later">Later occurrence</option></select></label>
+              <p id="flight-time-preview" class="flight-time-preview" role="status"></p>
+              <label><span>Note <span class="flight-optional">(optional)</span></span><textarea name="note" rows="2" maxlength="420" placeholder="Bring one example of how you solved a scheduling conflict."></textarea></label>
+              <label class="flight-check"><input type="checkbox" name="alert"> Include a 15-minute calendar alert</label>
+              <div class="flight-actions">
+                <button type="submit" class="flight-button flight-button-primary">Save event</button>
+                <button type="button" class="flight-button" data-event-cancel hidden>Cancel edit</button>
+              </div>
+              <p class="flight-status" data-status="schedule" role="status"></p>
+            </form>
+            <div class="flight-records">
+              <h3>Calendar events <span id="flight-event-count"></span></h3>
+              <div id="flight-events"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="inner workspace-footer">
+    <span>Monumental Streams / AICANFEEL</span>
+    <a href="./signal-room.html">Signal Room ↗</a>
+    <a href="./observatory.html">Route Observatory ↗</a>
+    <a href="./case-files.html">Case Files ↗</a>
+    <a href="./workspace.html?tab=applications#career-panel">Application tracker ↗</a>
+  </footer>
+</body>
+</html>

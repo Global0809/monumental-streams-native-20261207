@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="The MO JOBS railway switchboard for career, hiring and finance tools.">
+  <title>Signal Room · MO JOBS | AICANFEEL</title>
+  <link rel="stylesheet" href="./workspace.css">
+  <link rel="stylesheet" href="./signal-room.css">
+  <link rel="stylesheet" href="./signal-search.css">
+  <script type="module" src="./signal-room.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#switchboard">Skip to the switchboard</a>
+  <header class="masthead">
+    <div class="inner masthead-inner signal-mast">
+      <a class="work-wordmark" href="./" aria-label="MO JOBS rail journey"><i class="rail-mark" aria-hidden="true"></i><span>MO <strong>JOBS</strong><small>Monumental Streams</small></span></a>
+      <nav class="signal-mast-nav" aria-label="Related experiences">
+        <a href="https://monumental-mo-jobs-live.globalgupta14.chatgpt.site/live/">Live Hiring <span aria-hidden="true">↗</span></a>
+        <a href="./observatory.html">Route Observatory <span aria-hidden="true">↗</span></a>
+        <a href="./?stop=7">Career Hub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <button class="signal-find-button" data-open-find type="button">Find a tool <kbd>Ctrl K</kbd></button>
+    </div>
+  </header>
+
+  <main class="inner signal-main">
+    <section class="signal-intro" aria-labelledby="signal-heading">
+      <div class="signal-hero">
+        <p class="station-kicker"><span></span>MO JOBS · Line 05</p>
+        <h1 id="signal-heading">Signal<br>Room<span>.</span></h1>
+        <p>Switch between the candidate, employer and finance tracks.</p>
+        <nav aria-label="Signal Room sections">
+          <a href="#immersive-experiences">3D experiences <span aria-hidden="true">↓</span></a>
+          <a href="#passport">Journey passport <span aria-hidden="true">↓</span></a>
+          <a href="#presenter">Present to a client <span aria-hidden="true">↓</span></a>
+        </nav>
+      </div>
+      <div class="signal-scene" id="signal-scene" aria-hidden="true">
+        <canvas id="signal-canvas"></canvas>
+        <div class="signal-scene-fallback"><span></span><span></span><span></span></div>
+        <div class="signal-viewfinder"><i></i><i></i><i></i><i></i></div>
+        <div class="signal-scene-label" id="signal-scene-label">Candidate line</div>
+      </div>
+    </section>
+
+    <section class="signal-section" id="immersive-experiences" aria-labelledby="immersive-heading">
+      <div class="signal-section-title">
+        <h2 id="immersive-heading">Explore MO JOBS<span>.</span></h2>
+        <p>Start in a workplace, then explore opportunities and follow the application.</p>
+      </div>
+      <nav class="signal-action-row" aria-label="Immersive hiring experiences">
+        <a class="signal-button signal-button--primary" href="./immersive/workplace.html">Inside the Job ↗</a>
+        <a class="signal-button" href="./immersive/city.html">City search ↗</a>
+        <a class="signal-button" href="./immersive/passport.html">Skills Passport ↗</a>
+        <a class="signal-button" href="./immersive/applications.html">Application railway ↗</a>
+      </nav>
+    </section>
+
+    <section class="signal-switchboard" id="switchboard" aria-label="Live switchboard">
+      <div class="signal-tabs" role="group" aria-label="Choose a track">
+        <button type="button" data-track="candidate" aria-pressed="true"><i></i><span>Candidate</span></button>
+        <button type="button" data-track="employer" aria-pressed="false"><i></i><span>Employer</span></button>
+        <button type="button" data-track="finance" aria-pressed="false"><i></i><span>Finance</span></button>
+      </div>
+      <div class="signal-readout">
+        <div id="signal-stats" class="signal-stats"></div>
+        <div id="signal-track-links" class="signal-track-links" aria-label="Track tools"></div>
+      </div>
+      <p class="signal-local-note">Counts reflect saved activity in this browser. Sample figures are labeled where shown.</p>
+    </section>
+
+    <section class="signal-section" id="passport" aria-labelledby="passport-heading">
+      <div class="signal-section-title">
+        <h2 id="passport-heading">Journey passport<span>.</span></h2>
+        <p id="passport-progress"></p>
+      </div>
+      <div class="signal-passport">
+        <div class="signal-stamps" id="signal-stamps" aria-label="Seven rail stops"></div>
+        <div class="signal-action-row">
+          <a id="passport-next" class="signal-button signal-button--primary" href="./">Start the ride</a>
+          <button type="button" class="signal-button" id="passport-download">Download boarding pass</button>
+        </div>
+        <p class="signal-detail">A stamp appears when you reach a stop or confirm it in the reading guide.</p>
+      </div>
+    </section>
+
+    <section class="signal-section signal-pins-section" aria-labelledby="pins-heading">
+      <div class="signal-section-title">
+        <h2 id="pins-heading">Quick links<span>.</span></h2>
+        <p>Pin any of the track tools above for your next visit.</p>
+      </div>
+      <div class="signal-pins" id="signal-pins"></div>
+    </section>
+
+    <section class="signal-section" id="presenter" aria-labelledby="presenter-heading">
+      <div class="signal-section-title">
+        <h2 id="presenter-heading">Presenter deck<span>.</span></h2>
+        <p>Choose a walkthrough and open each demo beside your speaking cues.</p>
+      </div>
+      <div class="signal-presenter">
+        <div class="signal-tour-picker"><label for="signal-tour">Walkthrough</label>
+          <select id="signal-tour"><option value="showcase">World and workflow</option><option value="candidate">Candidate journey</option><option value="employer">Hiring and revenue</option></select>
+        </div>
+        <div class="signal-cue">
+          <p id="cue-step" class="signal-step"></p>
+          <h3 id="cue-title"></h3>
+          <p id="cue-copy"></p>
+          <a id="cue-link" class="signal-button signal-button--primary" href="./" target="_blank" rel="noopener">Open demo in new tab <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="signal-cue-controls">
+          <button type="button" class="signal-button" id="cue-back">← Previous</button>
+          <button type="button" class="signal-button" id="cue-next">Next →</button>
+        </div>
+      </div>
+    </section>
+    <p class="signal-status" id="signal-status" role="status" aria-live="polite"></p>
+    <noscript><p>Open the <a href="./guide.html">station guide</a> or go straight to <a href="./workspace.html">the career workspace</a>.</p></noscript>
+  </main>
+  <footer class="inner workspace-footer"><span>Monumental Streams / AICANFEEL</span><a href="./guide.html">Station guide ↗</a><a href="./credits.html">Credits ↗</a></footer>
+</body>
+</html>

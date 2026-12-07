@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="Prepare role briefs, build interview kits and manage the MO JOBS example candidate pipeline.">
+  <title>Hiring Studio · MO JOBS | AICANFEEL</title>
+  <link rel="stylesheet" href="./workspace.css">
+  <link rel="stylesheet" href="./hiring-studio.css">
+  <script type="module" src="./hiring-studio.mjs"></script>
+</head>
+<body class="hs-page">
+  <a class="skip" href="#hiring-studio">Skip to Hiring Studio</a>
+  <header class="masthead">
+    <div class="inner masthead-inner hs-header">
+      <a class="work-wordmark" href="./" aria-label="MO JOBS rail journey">
+        <i class="rail-mark" aria-hidden="true"></i>
+        <span>MO <strong>JOBS</strong><small>Monumental Streams</small></span>
+      </a>
+      <nav aria-label="MO JOBS destinations">
+        <a href="./signal-room.html">Signal Room <span aria-hidden="true">↗</span></a>
+        <a href="./workspace.html?tab=employer#career-panel">Employer desk <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="inner" id="hiring-studio">
+    <section class="hs-hero" aria-labelledby="hs-title">
+      <div class="hs-hero-copy">
+        <p class="station-kicker"><span></span>MO JOBS · Employer Exchange</p>
+        <h1 id="hs-title">Hiring<br>Studio<span>.</span></h1>
+        <p>Brief a role, prepare the panel, and move candidates through your review.</p>
+      </div>
+      <div class="hs-hero-scene" aria-label="Fictional candidate pipeline overview">
+        <div class="hs-perspective" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="hs-stage-scan" aria-hidden="true"></div>
+        <div class="hs-stage-board">
+          <div>
+            <p>Pipeline overview</p>
+            <a href="#control-tower">Open board <span aria-hidden="true">↘</span></a>
+          </div>
+          <ul id="hs-stage-overview"></ul>
+        </div>
+      </div>
+    </section>
+
+    <nav class="hs-dock" aria-label="Hiring Studio tools">
+      <a href="#role-review">Role review <span aria-hidden="true">↓</span></a>
+      <a href="#interview-kit">Interview kit <span aria-hidden="true">↓</span></a>
+      <a href="#control-tower">Control tower <span aria-hidden="true">↓</span></a>
+    </nav>
+
+    <noscript>
+      <p>Enable JavaScript to use Hiring Studio, or open the <a href="./workspace.html?tab=employer#career-panel">Employer desk</a>.</p>
+    </noscript>
+
+    <div id="hs-studio-tools" hidden>
+      <div class="hs-role-source">
+        <label class="mj-field" for="hs-role">
+          <span>Role for review and interview</span>
+          <select id="hs-role"></select>
+        </label>
+        <p id="hs-role-source-note"></p>
+      </div>
+
+      <section class="hs-work-surface" id="role-review" aria-labelledby="hs-brief-title">
+        <header class="hs-section-heading">
+          <h2 id="hs-brief-title">Role review<span>.</span></h2>
+          <p>Confirm what a candidate needs to know. Save your review and download a role brief to hand to a colleague.</p>
+        </header>
+        <div class="hs-two-up">
+          <form class="hs-panel hs-editor" id="hs-brief-form">
+            <div class="hs-review-title">
+              <h3>Review checklist</h3>
+              <output id="hs-check-count"></output>
+            </div>
+            <fieldset id="hs-brief-checks">
+              <legend class="hs-visually-hidden">Role-specific review checks</legend>
+            </fieldset>
+            <div class="hs-fields">
+              <label class="mj-field">
+                <span>Pay and benefits</span>
+                <input name="offer" maxlength="180" placeholder="Agreed band, currency, and pay period">
+              </label>
+              <label class="mj-field">
+                <span>How candidates can apply</span>
+                <input name="application" maxlength="240" placeholder="Contact or application instructions">
+              </label>
+            </div>
+            <label class="mj-field">
+              <span>Candidate-facing details</span>
+              <textarea name="notes" rows="3" maxlength="900" placeholder="Hours, adjustments, work sample or review steps"></textarea>
+            </label>
+            <div class="hs-action-row">
+              <button class="mj-btn mj-btn--primary" type="submit">Save role review</button>
+              <button class="mj-btn" id="hs-download-brief" type="button">Download role brief</button>
+            </div>
+            <p class="hs-feedback" id="hs-brief-feedback" role="status" aria-live="polite"></p>
+          </form>
+          <article class="hs-panel hs-brief-preview" aria-labelledby="hs-preview-title">
+            <div class="hs-panel-bar">
+              <span>Brief preview</span>
+              <span id="hs-detail-source"></span>
+            </div>
+            <h3 id="hs-preview-title"></h3>
+            <p id="hs-preview-company" class="hs-muted"></p>
+            <p id="hs-preview-summary"></p>
+            <dl class="hs-role-facts" id="hs-preview-facts"></dl>
+            <div id="hs-preview-duties"></div>
+            <div id="hs-preview-requirements"></div>
+            <div class="hs-preview-notes" id="hs-preview-notes" hidden></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="hs-work-surface" id="interview-kit" aria-labelledby="hs-kit-title">
+        <header class="hs-section-heading">
+          <h2 id="hs-kit-title">Interview kit<span>.</span></h2>
+          <p>Ask for specific evidence, capture what you heard, and leave the decision with the interviewer.</p>
+        </header>
+        <form class="hs-kit-form" id="hs-kit-form">
+          <div class="hs-kit-setup">
+            <div>
+              <p class="hs-eyebrow">Interview for</p>
+              <h3 id="hs-kit-role"></h3>
+              <a class="hs-change-role" href="#hs-role">Change role</a>
+            </div>
+            <label class="mj-field">
+              <span>Interview reference <small>(optional)</small></span>
+              <input name="reference" maxlength="120" placeholder="e.g. Demo interview, Tuesday">
+            </label>
+          </div>
+          <div class="hs-questions" id="hs-kit-questions"></div>
+          <div class="hs-action-row">
+            <button class="mj-btn mj-btn--primary" type="submit">Save interview kit</button>
+            <button class="mj-btn" id="hs-download-kit" type="button">Download interview kit</button>
+          </div>
+          <p class="hs-feedback" id="hs-kit-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="hs-work-surface" id="control-tower" aria-labelledby="hs-tower-title">
+        <header class="hs-section-heading hs-tower-heading">
+          <div>
+            <h2 id="hs-tower-title">Control tower<span>.</span></h2>
+            <p>Move fictional candidates between stages. The same records appear in the Employer desk.</p>
+          </div>
+          <a class="mj-btn" href="./workspace.html?tab=employer#career-panel">Open Employer desk <span aria-hidden="true">↗</span></a>
+        </header>
+        <p class="hs-feedback" id="hs-pipeline-feedback" role="status" aria-live="polite"></p>
+        <div class="hs-pipeline" id="hs-pipeline"></div>
+      </section>
+
+      <div class="pilot-note">
+        <strong>Internal preview</strong>
+        <span>Reviews, evidence notes, and stage changes save in this browser. Pilot roles and candidates are fictional.</span>
+      </div>
+    </div>
+  </main>
+  <footer class="inner workspace-footer">
+    <span>Monumental Streams <span aria-hidden="true">/</span> AICANFEEL</span>
+    <a href="./workspace.html?tab=employer#career-panel">Employer desk ↗</a>
+    <a href="./revenue.html?view=sample">Revenue Control ↗</a>
+  </footer>
+</body>
+</html>

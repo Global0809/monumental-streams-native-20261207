@@ -1,0 +1,10 @@
+Monumental Streams, Phase 1
+AICANFEEL exhibition artwork, December 2026
+
+Six AI-generated concept photographs and illustrations were created for this edition. The London relief interprets the Thames. The ice core is an illustrative specimen. The studio microphone represents recording. The paper landscape represents the Kids study. The network and celluloid studies interpret MyWeb and MO Movies.
+
+Each six-second silent material film derives from its matching cover through a coordinated camera move and a material-specific lighting pass. The editable generation recipe is included as tools/material-films.mjs in the source handover.
+
+The case studies separately identify the supplied Monumental checkpoint film, AICANFEEL's Nova studio film, historical sources, and the illustrated Grand Tour visitor edition. They retain their own credits.
+
+For the authored 3D scene and its bundled dependencies, see cinema/NOTICE.txt.

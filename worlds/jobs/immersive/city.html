@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#090c0f">
+  <meta name="description" content="Explore London job locations on the interactive MO JOBS city map.">
+  <title>City Search · MO JOBS | AICANFEEL</title>
+  <link rel="stylesheet" href="../workspace.css">
+  <link rel="stylesheet" href="./city.css">
+  <script type="module" src="./city.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#city-results">Skip to job results</a>
+  <header class="masthead city-mast">
+    <div class="inner masthead-inner">
+      <a class="work-wordmark" href="../" data-public-rail aria-label="MO JOBS railway"><i class="rail-mark" aria-hidden="true"></i><span>MO <strong>JOBS</strong><small>AICANFEEL · MONUMENTAL STREAMS</small></span></a>
+      <nav aria-label="Related experiences"><a href="./workplace.html">Inside the Job</a><a href="../signal-room.html" data-public-signal>Signal Room</a><a href="https://monumental-mo-jobs-live.globalgupta14.chatgpt.site/live/">Live hiring</a></nav>
+    </div>
+  </header>
+  <main class="city-page">
+    <section class="city-heading inner" aria-labelledby="city-title">
+      <div>
+        <p class="station-kicker"><span></span> London job atlas</p>
+        <h1 id="city-title">City search<span>.</span></h1>
+      </div>
+      <p class="city-intro">Pick a district, find a role and step inside the work.</p>
+    </section>
+    <section class="city-explorer inner" aria-labelledby="city-map-title">
+      <div class="city-map" id="city-map">
+        <div class="city-base" aria-hidden="true"></div>
+        <canvas id="city-canvas" aria-hidden="true"></canvas>
+        <div class="city-vignette" aria-hidden="true"></div>
+        <div class="city-map-heading">
+          <span class="city-map-mode" id="city-map-mode"><i></i> Sample map</span>
+          <h2 id="city-map-title">Greater London</h2>
+          <p id="city-map-note">Schematic · Select a beacon to focus</p>
+        </div>
+        <div id="city-markers" class="city-markers" aria-label="District beacons"></div>
+        <div class="city-map-sheet" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="city-map-footer">
+          <span id="city-map-tip">Drag to orbit</span>
+          <button id="city-reset" type="button" aria-label="Reset map and district selection">Reset view <b aria-hidden="true">↗</b></button>
+        </div>
+      </div>
+      <form class="city-filters" id="city-filters">
+        <label>Role or skill<input type="search" name="q" maxlength="100" placeholder="e.g. editor"></label>
+        <label>Work arrangement<select name="workMode"><option value="">Any arrangement</option><option value="onsite">On-site</option><option value="hybrid">Hybrid</option><option value="remote">Remote</option></select></label>
+        <label>Minimum pay (£)<input type="number" name="minSalary" min="0" max="1000000" inputmode="numeric" placeholder="Any pay"></label>
+        <button class="city-action" type="submit">Find roles <b aria-hidden="true">↗</b></button>
+      </form>
+      <nav class="city-districts" id="city-districts" aria-label="Filter job results by district"></nav>
+    </section>
+    <section class="city-results inner" id="city-results" tabindex="-1" aria-labelledby="city-results-title">
+      <header>
+        <div>
+          <p class="station-kicker"><span></span> Results</p>
+          <h2 id="city-results-title">Explore the roles</h2>
+          <p id="city-results-info" class="city-results-info" role="status">Loading the city job board.</p>
+        </div>
+        <a class="city-live" id="city-live" href="https://monumental-mo-jobs-live.globalgupta14.chatgpt.site/live/">Search published jobs <span aria-hidden="true">↗</span></a>
+      </header>
+      <ul class="city-role-list" id="city-role-list"></ul>
+      <p class="city-empty" id="city-empty" hidden></p>
+      <button class="city-more" id="city-more" type="button" hidden>Load more published results <span aria-hidden="true">↓</span></button>
+      <noscript><p>Open <a href="https://monumental-mo-jobs-live.globalgupta14.chatgpt.site/live/">Live Hiring</a> to search published roles.</p></noscript>
+    </section>
+  </main>
+  <footer class="inner workspace-footer"><span>Monumental Streams / AICANFEEL</span><a href="./workplace.html">Inside the Job</a><a href="./passport.html">Skills Passport</a><a href="./applications.html">Application railway</a></footer>
+</body>
+</html>

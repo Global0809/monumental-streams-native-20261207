@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#141414">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Enter Monumental Streams. A cinematic atlas of six connected worlds by AICANFEEL.">
+  <link rel="icon" href="./brand/mark.svg" type="image/svg+xml">
+  <title>Monumental Streams — AICANFEEL</title>
+  <style>html,body,#phase-one-root{background:#141414;width:100%;height:100%;margin:0}html{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}#phase-one-root:empty,#phase-one-root>.ms-phase-one:not([data-view]){background:#141414 var(--p1-initial-image,none) center/cover no-repeat}noscript{color:#eee;font:1rem system-ui}noscript a{color:inherit}#p1-arrival[hidden]{display:none}#p1-arrival{z-index:999;color:#c6cdc6;isolation:isolate;background:#101211;place-items:center;display:grid;position:fixed;inset:0}.p1-arrival-study{justify-items:center;width:min(80vw,550px,82vh);margin:0;display:grid;transform:translateY(-2vh)}.p1-arrival-study canvas{aspect-ratio:1.32;width:100%;display:block}.p1-arrival-study figcaption{letter-spacing:.055em;margin:clamp(8px,1.8vh,18px) 0 0;font:500 11px/1.5 Manrope,system-ui,sans-serif}#p1-arrival[data-releasing]{pointer-events:none;animation:.6s cubic-bezier(.42,0,.35,1) both p1-arrival-release}@keyframes p1-arrival-release{0%,16%{opacity:1}to{opacity:0}}@media (prefers-reduced-motion:reduce){#p1-arrival[data-releasing]{opacity:0;animation:none}}</style>
+  <script>(function requestFirstFrame(sceneFrames, covers, compact) {
+	const path = location.hash.slice(1).split("?")[0].split("/").filter(Boolean);
+	if (path[0] === "phase-1") path.shift();
+	const [view = "home", id] = path;
+	let imagePath;
+	if (path.length > 2) return;
+	if (!id && !compact && Object.hasOwn(sceneFrames, view)) {
+		imagePath = sceneFrames[view];
+		const url = new URL(imagePath, document.baseURI).href;
+		document.documentElement.style.setProperty("--p1-initial-image", "url(" + JSON.stringify(url) + ")");
+	} else if (id && [
+		"projects",
+		"project",
+		"case",
+		"lite",
+		"lite-project"
+	].includes(view) && Object.hasOwn(covers, id)) imagePath = covers[id];
+	else if (!id && (view === "lite" || compact && ["home", "projects"].includes(view))) imagePath = Object.values(covers)[0];
+	if (!imagePath) return;
+	const hint = document.createElement("link");
+	hint.rel = "preload";
+	hint.as = "image";
+	hint.fetchPriority = "high";
+	hint.href = imagePath;
+	document.head.append(hint);
+})({"home":"stage/plates/threshold.webp","projects":"stage/plates/mineral-1.webp","about":"stage/plates/ribbons-rise.webp","contact":"stage/plates/reach.webp"},{"living-atlas":"atlas-art/living-atlas.webp","mo-movies":"atlas-art/mo-movies.webp","mo-energy":"atlas-art/mo-energy.webp","mo-people":"atlas-art/mo-people.webp","myweb":"atlas-art/myweb.webp","monumental-kids":"atlas-art/guide-return.webp"},(function needsPrintLayout(width, height) {
+	if (width <= 0 || height <= 0) return false;
+	const ratio = width / height;
+	return width < 800 || height < 440 || ratio < 1.25 || ratio > 3;
+})(innerWidth,innerHeight))</script>
+  <script type="module" crossorigin src="./assets/index-BkqrOWlX.js"></script>
+  
+</head>
+<body>
+  <div id="phase-one-root"></div>
+  <div id="p1-arrival" hidden>
+    <figure class="p1-arrival-study">
+      <canvas aria-hidden="true"></canvas>
+      <figcaption role="status">Loading exhibition</figcaption>
+    </figure>
+  </div>
+  <script>(function showArrival() {
+	const screen = document.getElementById("p1-arrival");
+	const canvas = screen.querySelector("canvas");
+	const root = document.getElementById("phase-one-root");
+	const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+	const events = new AbortController();
+	const { signal } = events;
+	const context = canvas.getContext("2d");
+	const started = performance.now();
+	const tau = Math.PI * 2;
+	let frame = 0, safetyTimer, removalTimer, lastDraw = -Infinity;
+	let exiting = false, releaseTime = 0, width, height, scale;
+	const fine = innerWidth >= 660;
+	const lanes = fine ? 31 : 25;
+	const samples = fine ? 145 : 114;
+	let seed = 347;
+	function noise() {
+		seed = Math.imul(seed, 1664525) + 1013904223 >>> 0;
+		return seed / 4294967296;
+	}
+	const grains = [];
+	for (let lane = 0; lane < lanes; lane++) {
+		const across = 2 * lane / (lanes - 1) - 1;
+		for (let step = 0; step < samples; step++) {
+			const u = tau * (step + lane % 2 * .43 + noise() * .33) / samples;
+			const phase = 2 * u + .24;
+			const fold = 3 * u;
+			const offset = across * (.135 + .032 * Math.sin(u - .7));
+			const radius = .71 + .285 * Math.cos(fold) + offset * Math.cos(u + .75);
+			const scatter = noise() < .08 ? .082 : .008;
+			const x = radius * Math.cos(phase) + scatter * (noise() - .5);
+			const y = radius * Math.sin(phase) + scatter * (noise() - .5);
+			const z = .36 * Math.sin(fold) + offset * Math.sin(u + .75) + scatter * (noise() - .5);
+			const glint = noise();
+			grains.push({
+				x,
+				y,
+				z,
+				u,
+				across,
+				glint,
+				size: .0025 + glint * .0045,
+				warm: Math.cos(u - 1.15) > .35,
+				waveX: Math.cos(fold),
+				waveY: Math.sin(fold)
+			});
+		}
+	}
+	const silver = [
+		"#414a4b",
+		"#617073",
+		"#899998",
+		"#acb8b5",
+		"#cbd4cf",
+		"#e5e9e0",
+		"#faf9ed"
+	];
+	const gold = [
+		"#514838",
+		"#78664a",
+		"#a18a63",
+		"#c3a87e",
+		"#dfc79d",
+		"#f0dfb8",
+		"#fff3d7"
+	];
+	function draw(now) {
+		if (!context) return;
+		const seconds = reduced.matches ? .45 : Math.max(0, now - started) / 1e3;
+		const yaw = -.39 + .18 * Math.sin(seconds * .34);
+		const pitch = -.66 + .075 * Math.sin(seconds * .47);
+		const cy = Math.cos(yaw), sy = Math.sin(yaw);
+		const cp = Math.cos(pitch), sp = Math.sin(pitch);
+		const driftX = Math.sin(seconds * .92) * .017, driftY = Math.cos(seconds * .92) * .017;
+		const release = exiting ? Math.min(1, (now - releaseTime) / 600) : 0;
+		const originX = width * .5 - scale * .095, originY = height * .53;
+		context.clearRect(0, 0, width, height);
+		for (let i = 0; i < grains.length; i++) {
+			const grain = grains[i];
+			const column = i % samples, row = i - column;
+			const travel = seconds * (3.1 + grain.across * 1.15);
+			const step = Math.floor(travel), mix = travel - step;
+			const a = grains[row + (column + step) % samples];
+			const b = grains[row + (column + step + 1) % samples];
+			const x = a.x + (b.x - a.x) * mix + driftX * a.waveY;
+			const y = a.y + (b.y - a.y) * mix;
+			const z = a.z + (b.z - a.z) * mix + driftY * a.waveX;
+			const side = cy * x + sy * z, depth = -sy * x + cy * z;
+			const face = cp * y - sp * depth, distance = sp * y + cp * depth;
+			const perspective = scale / (1 - distance * .14);
+			const part = release * release * (.012 + .035 * grain.glint);
+			const px = originX + (side * .965 + face * .26 + part * a.waveY) * perspective;
+			const py = originY + (face * .965 - side * .26 - part * (1 + a.waveX)) * perspective;
+			const light = .4 + .26 * a.waveX + .24 * distance + .22 * grain.glint + .1 * Math.sin(a.u * 2 - seconds * 1.4) + .1 * Math.abs(grain.across);
+			const ink = Math.max(0, Math.min(6, Math.floor(light * 7)));
+			const size = Math.max(.64, grain.size * perspective * (1 + distance * .22));
+			context.fillStyle = (a.warm ? gold : silver)[ink];
+			context.fillRect(px, py, size, size);
+		}
+	}
+	function resize() {
+		const bounds = canvas.getBoundingClientRect();
+		width = bounds.width;
+		height = bounds.height;
+		if (!width || !height || !context) return;
+		const dpr = Math.min(devicePixelRatio || 1, 2);
+		canvas.width = Math.round(width * dpr);
+		canvas.height = Math.round(height * dpr);
+		context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+		scale = Math.min(width * .47, height * .49);
+		draw(performance.now());
+	}
+	function tick(now) {
+		frame = 0;
+		if (signal.aborted || document.hidden || reduced.matches || !context) return;
+		if (now - lastDraw >= 32) {
+			draw(now);
+			lastDraw = now;
+		}
+		frame = requestAnimationFrame(tick);
+	}
+	function playback() {
+		cancelAnimationFrame(frame);
+		if (document.hidden || signal.aborted) return;
+		if (reduced.matches) {
+			if (exiting) {
+				remove();
+				return;
+			}
+			draw(performance.now());
+		} else if (context) frame = requestAnimationFrame(tick);
+	}
+	function remove() {
+		if (signal.aborted) return;
+		events.abort();
+		clearTimeout(safetyTimer);
+		clearTimeout(removalTimer);
+		cancelAnimationFrame(frame);
+		root.inert = false;
+		screen.remove();
+	}
+	function finish() {
+		if (exiting) return;
+		exiting = true;
+		releaseTime = performance.now();
+		root.inert = false;
+		if (reduced.matches || document.hidden) {
+			remove();
+			return;
+		}
+		screen.dataset.releasing = "";
+		screen.addEventListener("animationend", (event) => {
+			if (event.target === screen) remove();
+		}, { signal });
+		removalTimer = setTimeout(remove, 680);
+	}
+	root.inert = true;
+	screen.hidden = false;
+	document.addEventListener("p1:first-view", finish, {
+		once: true,
+		signal
+	});
+	window.addEventListener("pagehide", remove, {
+		once: true,
+		signal
+	});
+	window.addEventListener("resize", resize, {
+		passive: true,
+		signal
+	});
+	document.addEventListener("visibilitychange", playback, { signal });
+	reduced.addEventListener("change", playback, { signal });
+	safetyTimer = setTimeout(finish, 6500);
+	resize();
+	playback();
+})()</script><link rel="stylesheet" crossorigin href="./assets/index-DT91qfcz.css">
+  <noscript><style>#phase-one-root{display:none}body:has(.p1-readable){overflow:auto;color:#dedede;background:#141414}.p1-readable{max-width:1050px;margin:0 auto;padding:clamp(20px,5vw,72px);font:16px/1.6 system-ui}.p1-readable h1,.p1-readable h2{line-height:1;letter-spacing:-.045em;text-transform:uppercase}.p1-readable h1{font-size:clamp(2.6rem,7vw,6rem)}.p1-readable article{display:grid;grid-template-columns:minmax(160px,35%) 1fr;gap:24px;padding:25px 0;border-top:1px solid #555}.p1-readable img{width:100%;height:auto}.p1-readable a{color:inherit}@media(max-width:590px){.p1-readable article{display:block}}</style><main class="p1-readable"><small>AICANFEEL</small><h1>Monumental Streams</h1><p>Six places to begin your visit. Enable JavaScript to enter the cinematic portal and explore the interactive gallery.</p><article><img src="./atlas-art/living-atlas.webp" width="480" height="240" loading="lazy" alt="Warm light traces the River Thames through a green relief map of London."><div><small>Places &amp; time</small><h2>Living Atlas</h2><p>A city becomes a way into history. Start in London, choose a place and open the records connected to it.</p><p>AICANFEEL will connect the map, the period and the source record so visitors can follow a discovery back to where it came from.</p></div></article><article><img src="./atlas-art/mo-movies.webp" width="480" height="240" loading="lazy" alt="A curling strip of analogue film glows amber against a dark background."><div><small>Moving image</small><h2>MO Movies</h2><p>A screening space inside Monumental Streams. Choose a film and move from the poster into the viewing experience.</p><p>AICANFEEL will develop the viewing experience around the material the owner clears for each release.</p></div></article><article><img src="./atlas-art/mo-energy.webp" width="480" height="240" loading="lazy" alt="Blue light passes through the layered, translucent surface of a cylindrical ice core."><div><small>The Grand Tour</small><h2>MO Energy</h2><p>Ten chapters connect inward reflection, Earth history, Antarctica, Agartha and the cosmos. The visitor returns with one action to take.</p><p>The client also described a rainforest practice space where visitors choose a place and a reflection theme. AICANFEEL’s illustrated visitor edition opens below.</p></div></article><article><img src="./atlas-art/mo-people.webp" width="480" height="240" loading="lazy" alt="A studio ribbon microphone stands against a warm acoustic panel."><div><small>People &amp; presence</small><h2>MO People</h2><p>Meet Nova Hart, the fictional musician in the supplied checkpoint. AICANFEEL’s studio portrait places her in a London recording booth. A fifteen-second film accompanies the study.</p><p>The checkpoint provides Nova’s creator profile. This study shows how a visitor moves from that profile into an illustrated studio and a short performance film.</p></div></article><article><img src="./atlas-art/myweb.webp" width="480" height="240" loading="lazy" alt="A red path connects several points in a silver wire network."><div><small>Personal collection</small><h2>MyWeb</h2><p>A personal space for gathering the things you found meaningful and remembering how they connect.</p><p>AICANFEEL will use the personal workspace to give discoveries a continuing thread across the wider project.</p></div></article><article><img src="./atlas-art/guide-return.webp" width="480" height="240" loading="lazy" alt="A river runs through a paper-cut forest toward a golden sun."><div><small>Learning &amp; discovery</small><h2>Monumental Kids</h2><p>A quieter introduction to discovery. A learner can look closely, make a choice and take the next step at their own pace.</p><p>AICANFEEL will review the intended audience, supervision and learning material with the owner before defining the full children’s experience.</p></div></article><p><a href="mailto:aicanfeel@gmail.com">Contact AICANFEEL</a></p></main></noscript>
+</body>
+</html>

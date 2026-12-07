@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phase 1 integration example</title><style>html,body,main{background:#141414;color:#e0e0e0;height:100%;margin:0}#receipt{position:absolute;bottom:12px;left:12px;background:#222;padding:.5rem;font:14px system-ui}#receipt:empty{display:none}</style></head><body><main id="phase"></main><output id="receipt" aria-live="polite"></output><script type="module">
+import {connectPhaseOne} from './phase-one.mjs';
+const bridge=connectPhaseOne(document.querySelector('#phase'),{
+  url:new URL('../index.html',location.href),
+  onContinue(){ document.querySelector('#receipt').textContent='Phase 1 complete. The host received the handoff.'; }
+});
+window.addEventListener('pagehide',event=>{if(!event.persisted)bridge.destroy();},{once:true});
+</script></body></html>
